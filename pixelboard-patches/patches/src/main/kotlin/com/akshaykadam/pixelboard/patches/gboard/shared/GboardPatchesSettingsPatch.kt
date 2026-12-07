@@ -33,9 +33,9 @@ import com.akshaykadam.pixelboard.patches.gboard.features.rambler.gboardRamblerD
 import com.akshaykadam.pixelboard.patches.gboard.features.rambler.gboardRamblerLocaleScriptFixPatch
 import com.akshaykadam.pixelboard.patches.gboard.features.rambler.gboardRamblerMinimizeKeyPatch
 import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardExpressiveLookPatch
-import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardFastAccessBarBouncePatch
-import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardChineseScrubDeletePatch
 import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardSwipeUpDeleteParagraphPatch
+import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardChineseScrubDeletePatch
+import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardFastAccessBarBouncePatch
 import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardKeyboardSymbolKeyLabelPatch
 import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardKeyboardHapticPatch
 import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardKeyboardSelectionCapsPatch
@@ -73,9 +73,9 @@ internal val gboardPatchesSettingsPatch = resourcePatch(
         gboardKeyboardSelectionCapsPatch,
         gboardKeyboardPopupGuardPatch,
         gboardExpressiveLookPatch,
-        gboardFastAccessBarBouncePatch,
-        gboardChineseScrubDeletePatch,
         gboardSwipeUpDeleteParagraphPatch,
+        gboardChineseScrubDeletePatch,
+        gboardFastAccessBarBouncePatch,
         gboardLauncherIconVisibilityPatch,
         gboardLanguageCycleDedupePatch,
         gboardPhenotypeBaselinePatch,
@@ -691,45 +691,45 @@ internal val GBOARD_SETTINGS_XML_PATHS = listOf(
 private val SETTINGS_TITLE_TRANSLATIONS = mapOf(
     "en" to "Advanced settings",
     "es" to "Ajustes avanzados",
-    "fr" to "Param鐚玹res avanc鑼卻",
+    "fr" to "Paramètres avancés",
     "de" to "Erweiterte Einstellungen",
     "it" to "Impostazioni avanzate",
-    "pt" to "Configura鑾界帿es avan鑾絘das",
-    "ru" to "琚偑瑜嬭鎳堣姊拌柂钖姊?钖偑瑜嬭瑜夎姱娉勬郴鎳?,
-    "hi" to "鍟跺銇堝暦宓裤亪鍟?鍟惰啅顨屽暥鐔般仧鍟跺倳顦煎暦宓裤仒",
-    "ja" to "鐟磭绐楃懛顓炵暰",
-    "ko" to "鐡跨娂绗?闈广倢鐖?,
-    "zh" to "妤傛楠囩拋鍓х枂",
-    "ar" to "涓曡潮寤挎瘬涓夸笗涓夸笗楝?涓曡潮璩查璩缚璩蹭笧",
+    "pt" to "Configurações avançadas",
+    "ru" to "Расширенные настройки",
+    "hi" to "उन्नत सेटिंग्स",
+    "ja" to "詳細設定",
+    "ko" to "고급 설정",
+    "zh" to "高级设置",
+    "ar" to "الإعدادات المتقدمة",
     "in" to "Setelan lanjutan",
     "id" to "Setelan lanjutan",
-    "tr" to "Geli鑹i鑹?ayarlar",
-    "vi" to "C鑴縤 鑶藉卜绌?n鑺抧g cao",
+    "tr" to "Gelişmiş ayarlar",
+    "vi" to "Cài đặt nâng cao",
     "pl" to "Ustawienia zaawansowane",
     "nl" to "Geavanceerde instellingen",
-    "th" to "鍠斾疆瑕嗗枖锝€绗楀枖缂栫疅鍠斿洐绔稿枡鍫楄鍠斿倳鍓枡澶冪瑵鍠旑€胯吂鍠?,
-    "uk" to "琚姱锜硅鎳堣姊拌柂瑜?钖偑璋㈤偑瑜曡瑜嶈儊閭柂钖",
+    "th" to "การตั้งค่าขั้นสูง",
+    "uk" to "Розширені налаштування",
 )
 
 private val UPDATES_TITLE_TRANSLATIONS = mapOf(
     "en" to "PixelBoard updates",
     "es" to "Actualizaciones de PixelBoard",
-    "fr" to "Mises 鑴?jour de PixelBoard",
+    "fr" to "Mises à jour de PixelBoard",
     "de" to "PixelBoard-Updates",
     "it" to "Aggiornamenti PixelBoard",
-    "pt" to "Atualiza鑾界帿es do PixelBoard",
-    "ru" to "琚ㄦ枩钖姱鑳佽阿姊拌柂鎳堣 PixelBoard",
-    "hi" to "PixelBoard 鍟跺懅銇婂暥鈭搭殞鍟?,
-    "ja" to "PixelBoard閵囶喓鍋勯妷鍐﹀劊閵夊洢鍏楅妷?,
-    "ko" to "PixelBoard 闉愬懞宓冮灇閿欏Ъ",
-    "zh" to "PixelBoard 閺囧瓨鏌?,
-    "ar" to "楝蹭辅涓胯撤瀛笗楝?PixelBoard",
+    "pt" to "Atualizações do PixelBoard",
+    "ru" to "Обновления PixelBoard",
+    "hi" to "PixelBoard अपडेट",
+    "ja" to "PixelBoardのアップデート",
+    "ko" to "PixelBoard 업데이트",
+    "zh" to "PixelBoard 更新",
+    "ar" to "تحديثات PixelBoard",
     "in" to "Pembaruan PixelBoard",
     "id" to "Pembaruan PixelBoard",
-    "tr" to "PixelBoard g鐪塶cellemeleri",
-    "vi" to "C宀风捀 nh宀风捊 PixelBoard",
+    "tr" to "PixelBoard güncellemeleri",
+    "vi" to "Cập nhật PixelBoard",
     "pl" to "Aktualizacje PixelBoard",
     "nl" to "PixelBoard-updates",
-    "th" to "鍠旑厵鍓枖娑忕畱鍠旀柗绗?PixelBoard",
-    "uk" to "琚ㄨ柂鑺儊璋㈡钖柂瑜?PixelBoard",
+    "th" to "อัปเดต PixelBoard",
+    "uk" to "Оновлення PixelBoard",
 )
