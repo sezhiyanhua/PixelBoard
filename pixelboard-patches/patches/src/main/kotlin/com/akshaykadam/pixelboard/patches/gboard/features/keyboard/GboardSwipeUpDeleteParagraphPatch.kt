@@ -24,7 +24,7 @@ private val paragraphDeleteBytecodePatch = bytecodePatch(
     description = "Handle the swipe-up Delete action in text keyboards.",
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
-    dependsOn(gboardPatchesExtensionCarrierPatch)
+    dependsOn(gboardPatchesExtensionCarrierPatch, gboardParagraphUndoPatch)
     execute {
         if (packageMetadata.versionName != GBOARD_1883_RELEASE) return@execute
 
@@ -37,14 +37,21 @@ private val paragraphDeleteBytecodePatch = bytecodePatch(
                 const/16 v1, 10000
                 const/4 v2, 0x0
                 invoke-interface {v0, v1, v1, v2}, Lpac;->gq(III)Lpgo;
-                move-result-object v8
-                if-eqz v8, :done
-                iget-object v1, v8, Lpgo;->b:Ljava/lang/CharSequence;
-                iget v2, v8, Lpgo;->c:I
-                iget v3, v8, Lpgo;->d:I
+                move-result-object v7
+                if-eqz v7, :done
+                iget-object v1, v7, Lpgo;->b:Ljava/lang/CharSequence;
+                iget v2, v7, Lpgo;->c:I
+                iget v3, v7, Lpgo;->d:I
                 ${RuntimeCallEmitter.invoke(RuntimeCallId.PARAGRAPH_DELETE_RANGE, "v1, v2, v3")}
                 move-result-object v8
                 if-eqz v8, :done
+                iget-object v1, p0, $IME->J:Landroid/view/inputmethod/EditorInfo;
+                iget-boolean v2, p0, $IME->K:Z
+                iget-object v3, v7, Lpgo;->b:Ljava/lang/CharSequence;
+                iget v4, v7, Lpgo;->c:I
+                iget v5, v7, Lpgo;->d:I
+                move-object v6, v8
+                ${RuntimeCallEmitter.invoke(RuntimeCallId.PARAGRAPH_UNDO_REMEMBER, "v1 .. v6")}
                 const/4 v9, 0x0
                 aget v1, v8, v9
                 const/4 v9, 0x1
@@ -93,9 +100,11 @@ private val paragraphDeleteBytecodePatch = bytecodePatch(
                 const/16 v1, 67
                 if-ne v0, v1, :original
                 iget-object v0, p0, $SCRUB->h:Landroid/graphics/Rect;
-                iget v0, v0, Landroid/graphics/Rect;->top:I
-                int-to-float v0, v0
+                invoke-virtual {v0}, Landroid/graphics/Rect;->exactCenterY()F
+                move-result v0
                 sub-float/2addr v0, p3
+                invoke-static {v0}, Ljava/lang/Math;->abs(F)F
+                move-result v0
                 const/4 v1, 0x0
                 cmpl-float v1, v0, v1
                 if-lez v1, :original
@@ -148,6 +157,14 @@ internal val gboardSwipeUpDeleteParagraphPatch = resourcePatch(
                         action.setAttribute("popup_label", "Delete paragraph")
                         appendChild(action)
                     })
+                    if (actions.none { it.getAttribute("type") == "SLIDE_DOWN" }) {
+                        key.appendChild(xml.createElement("action").apply {
+                            setAttribute("type", "SLIDE_DOWN")
+                            setAttribute("keycode", UNDO_KEYCODE.toString())
+                            setAttribute("popup_layout", "@layout/layout_0x7f0e064e")
+                            setAttribute("popup_label", "Undo")
+                        })
+                    }
                 }
             }
         }

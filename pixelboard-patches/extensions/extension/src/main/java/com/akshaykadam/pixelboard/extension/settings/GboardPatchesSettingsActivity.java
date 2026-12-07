@@ -3238,6 +3238,7 @@ public final class GboardPatchesSettingsActivity extends Activity
         sections.add(new GboardPatchesSettingsContract.Section("Writing Tools", writingToolsRows));
         sections.add(new GboardPatchesSettingsContract.Section("Rambler & Voice", ramblerRows));
         sections.add(new GboardPatchesSettingsContract.Section("UI & Keyboard", uiRows));
+        PixelBoardPresetUi.appendPresetSection(this, sections);
 
         return new GboardPatchesSettingsContract.Screen(
                 GboardSettingsText.get(context, R.string.gboard_patches_activity_title),

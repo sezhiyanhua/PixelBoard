@@ -1,3 +1,9 @@
+## zh-mod
+
+Personal PixelBoard branch for Pinyin swipe-left delete, swipe-up paragraph deletion, and a steadier Fast Access Emoji Row. Swipe down on Delete or tap toolbar Undo to recover a paragraph removed in the active editor. Preset export and import live under Advanced Settings.
+
+The gesture and emoji patches here target Gboard 18.8.3. Build the patch bundle using the upstream instructions below.
+
 <div align="center">
 
 # PixelBoard
