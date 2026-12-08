@@ -35,7 +35,6 @@ import com.akshaykadam.pixelboard.patches.gboard.features.rambler.gboardRamblerM
 import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardExpressiveLookPatch
 import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardSwipeUpDeleteParagraphPatch
 import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardChineseScrubDeletePatch
-import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardFastAccessBarBouncePatch
 import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardKeyboardSymbolKeyLabelPatch
 import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardKeyboardHapticPatch
 import com.akshaykadam.pixelboard.patches.gboard.features.keyboard.gboardKeyboardSelectionCapsPatch
@@ -75,7 +74,6 @@ internal val gboardPatchesSettingsPatch = resourcePatch(
         gboardExpressiveLookPatch,
         gboardSwipeUpDeleteParagraphPatch,
         gboardChineseScrubDeletePatch,
-        gboardFastAccessBarBouncePatch,
         gboardLauncherIconVisibilityPatch,
         gboardLanguageCycleDedupePatch,
         gboardPhenotypeBaselinePatch,

@@ -657,6 +657,12 @@ public final class GboardAiWritingToolsRuntime {
                     && originalResult instanceof Boolean) {
                 return Boolean.FALSE;
             }
+            Boolean spacebarCursorOverride =
+                    com.akshaykadam.pixelboard.extension.keyboard.GboardSpacebarRuntime
+                            .overrideFreeCursorFlag(context, flagName, originalResult);
+            if (spacebarCursorOverride != null) {
+                return spacebarCursorOverride;
+            }
             if (isStockPhenotypeEnforcedFlag(flagName)
                     && originalResult instanceof Boolean) {
                 if (!Boolean.TRUE.equals(originalResult)) {

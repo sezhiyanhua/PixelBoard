@@ -22,6 +22,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.akshaykadam.pixelboard.extension.keyboard.GboardSpacebarRuntime;
 import com.akshaykadam.pixelboard.extension.writingtools.GboardAiWritingToolsSettings;
 
 import java.util.ArrayList;
@@ -52,6 +53,7 @@ public final class PixelBoardPresetUi {
             return;
         }
         boolean zh = isChineseLocale();
+        appendSpacebarSection(host, context, sections, zh);
         List<GboardPatchesSettingsContract.Row> rows =
                 new ArrayList<GboardPatchesSettingsContract.Row>();
 
@@ -74,6 +76,104 @@ public final class PixelBoardPresetUi {
         sections.add(new GboardPatchesSettingsContract.Section(
                 zh ? "\u9884\u8bbe\u5907\u4efd\u4e0e\u5206\u4eab" : "Preset Backup & Share",
                 rows));
+    }
+
+    private static void appendSpacebarSection(
+            GboardPatchesSettingsContract.Host host,
+            Context context,
+            List<GboardPatchesSettingsContract.Section> sections,
+            boolean zh) {
+        boolean trackpadMode = GboardSpacebarRuntime.isTrackpadMode(context);
+        boolean holdSpaceVoice = GboardSpacebarRuntime.isHoldSpaceVoiceEnabled(context);
+
+        List<GboardPatchesSettingsContract.Row> spacebarRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
+
+        String modeSummary;
+        if (zh) {
+            modeSummary = trackpadMode
+                    ? "\u5f53\u524d\uff1a\u89e6\u63a7\u677f\u6a21\u5f0f\uff08Free Cursor \u4e8c\u7ef4\u5149\u6807\uff09\u00b7 \u70b9\u51fb\u5207\u6362"
+                    : "\u5f53\u524d\uff1a\u539f\u751f\u5de6\u53f3\u6ed1\u5149\u6807\uff08Gboard \u539f\u751f\u624b\u611f\uff09\u00b7 \u70b9\u51fb\u5207\u6362";
+        } else {
+            modeSummary = trackpadMode
+                    ? "Current: Trackpad (Free Cursor 2D) \u00b7 Tap to switch"
+                    : "Current: Classic Spacebar Swipe (Native Gboard) \u00b7 Tap to switch";
+        }
+        spacebarRows.add(new GboardPatchesSettingsContract.CommandRow(
+                zh ? "\u7a7a\u683c\u5149\u6807\u6ed1\u52a8\u6a21\u5f0f" : "Spacebar cursor mode",
+                modeSummary,
+                true,
+                () -> showSpacebarCursorModeDialog(host, zh)));
+
+        spacebarRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                zh ? "\u957f\u6309\u7a7a\u683c\u6309\u4f4f\u8bf4\u8bdd" : "Hold Spacebar for Voice",
+                zh
+                        ? "\u957f\u6309\u7a7a\u683c\u952e\u542f\u52a8\u8bed\u97f3\u8bc6\u522b\uff08\u540c\u53f3\u4e0a\u89d2\u9ea6\u514b\u98ce\u5165\u53e3\uff09\uff0c\u677e\u5f00\u5373\u505c\u6b62\u8bc6\u522b\uff1b\u5de6\u53f3\u6ed1\u5149\u6807\u4e0d\u53d7\u5f71\u54cd"
+                        : "Press and hold Spacebar to dictate (same as top-right mic), release to stop; cursor swipe stays unaffected",
+                true,
+                holdSpaceVoice,
+                checked -> {
+                    GboardSpacebarRuntime.setHoldSpaceVoiceEnabled(context, checked);
+                    host.refresh();
+                }));
+
+        sections.add(new GboardPatchesSettingsContract.Section(
+                zh ? "\u7a7a\u683c\u952e\u589e\u5f3a" : "Spacebar Gestures",
+                spacebarRows));
+    }
+
+    private static void showSpacebarCursorModeDialog(
+            GboardPatchesSettingsContract.Host host, boolean zh) {
+        Context context = host.getContext();
+        if (context == null) {
+            return;
+        }
+        boolean currentTrackpad = GboardSpacebarRuntime.isTrackpadMode(context);
+        int checkedIndex = currentTrackpad ? 1 : 0;
+        CharSequence[] items = zh
+                ? new CharSequence[] {
+                        "\u539f\u751f\u5de6\u53f3\u6ed1\u5149\u6807\uff08Gboard \u539f\u751f\uff09",
+                        "\u89e6\u63a7\u677f\u6a21\u5f0f\uff08Free Cursor\uff09"
+                }
+                : new CharSequence[] {
+                        "Classic Spacebar Swipe (Native Gboard)",
+                        "Trackpad Mode (Free Cursor)"
+                };
+
+        host.showManagedDialog(onDismiss -> {
+            AlertDialog dialog = new AlertDialog.Builder(context)
+                    .setTitle(zh ? "\u9009\u62e9\u7a7a\u683c\u5149\u6807\u6a21\u5f0f" : "Spacebar Cursor Mode")
+                    .setSingleChoiceItems(items, checkedIndex, (d, which) -> {
+                        boolean selectedTrackpad = (which == 1);
+                        d.dismiss();
+                        if (selectedTrackpad == currentTrackpad) {
+                            return;
+                        }
+                        GboardSpacebarRuntime.setTrackpadMode(context, selectedTrackpad);
+                        host.showMessage(zh
+                                ? (selectedTrackpad
+                                        ? "\u5df2\u5207\u6362\u4e3a\u89e6\u63a7\u677f\u6a21\u5f0f\uff0c\u6b63\u5728\u91cd\u542f\u952e\u76d8\u751f\u6548\u2026"
+                                        : "\u5df2\u5207\u6362\u4e3a\u539f\u751f\u5de6\u53f3\u6ed1\u5149\u6807\uff0c\u6b63\u5728\u91cd\u542f\u952e\u76d8\u751f\u6548\u2026")
+                                : (selectedTrackpad
+                                        ? "Switched to Trackpad mode. Restarting keyboard\u2026"
+                                        : "Switched to Classic Spacebar Swipe. Restarting keyboard\u2026"));
+                        try {
+                            host.requestTargetRestart();
+                        } catch (Throwable restartErr) {
+                            Log.w(TAG, "[spacebar] restart unavailable", restartErr);
+                            host.refresh();
+                        }
+                    })
+                    .setNegativeButton(zh ? "\u53d6\u6d88" : "Cancel", null)
+                    .create();
+            dialog.setOnDismissListener(d -> {
+                if (onDismiss != null) {
+                    onDismiss.run();
+                }
+            });
+            dialog.show();
+            return true;
+        });
     }
 
     private static void showExportDialog(GboardPatchesSettingsContract.Host host) {

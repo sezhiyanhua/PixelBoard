@@ -1,8 +1,38 @@
-## zh-mod
+> 🌐 **Language / 语言**: **English** | **[简体中文说明 (README_zh.md)](./README_zh.md)**
 
-Personal PixelBoard branch for Pinyin swipe-left delete, swipe-up paragraph deletion, and a steadier Fast Access Emoji Row. Swipe down on Delete or tap toolbar Undo to recover a paragraph removed in the active editor. Preset export and import live under Advanced Settings.
+## About This Fork (`zh-mod` — Personal Non-Commercial Build)
 
-The gesture and emoji patches here target Gboard 18.8.3. Build the patch bundle using the upstream instructions below.
+This is a **personal, non-commercial fork** of [Akshayykadam/PixelBoard](https://github.com/Akshayykadam/PixelBoard) (licensed under **GPLv3**), built on top of **PixelBoard v1.4.0** (Gboard `18.8.3.1022711984`, `arm64-v8a`).
+
+### Latest Custom Release (`1.4.0-zh-mod`)
+- **Direct APK Download**: [PixelBoard-1.4.0-zh-mod.apk](https://github.com/sezhiyanhua/PixelBoard/releases/tag/1.4.0-zh-mod)
+- **SHA-256**: `36CD6C434CC533EB913CD4861D1073BB59B50A78589695138E7B25B517AA2F1D`
+- **All upstream PixelBoard 1.4.0 features & fixes are kept intact** (Rambler Voice Dictation, AI Writing Tools, Unlimited Undo, Frequent Emojis, No Translate Limit, Keyboard Theme Colors, Removed Key Bounce, Cleaner Top Edges & Non-English Candidate Bar Spacing).
+
+### Core Customizations Added on Top of PixelBoard 1.4.0
+1. **Spacebar Cursor Mode Switch (2-Choose-1)** (`PixelBoard Settings → Spacebar Gestures → Spacebar cursor mode`):
+   - Choose between **Classic Spacebar Swipe** (100% native Gboard `ScrubMoveMotionEventHandler`, `free_cursor = false`) and **Trackpad Mode** (native Gboard 2D Free Cursor, `free_cursor = true`).
+2. **Hold Spacebar for Push-to-Talk Voice Typing** (`PixelBoard Settings → Spacebar Gestures → Hold Spacebar for Voice`):
+   - Press & hold Spacebar (~0.32s) to start voice dictation using the **exact same engine** as the top-right mic key (`LAUNCH_VOICE_IME`, follows your Rambler / Advanced / Standard voice setting); release finger to immediately stop & commit (`STOP_VOICE_IME`).
+   - Short taps type space normally; horizontal swipes cancel the long-press timer immediately so cursor sliding is unaffected.
+3. **Chinese Swipe-Left Scrub Delete**:
+   - Enables Gboard's native swipe-left-from-Delete word/chunk deletion on Chinese Pinyin keyboards.
+4. **Delete Swipe-Up ("Delete Paragraph") & Swipe-Down ("Undo") + Unified Two-Tier Undo**:
+   - Swipe up on Delete to clear the current paragraph (with a native-styled pill preview).
+   - Swipe down on Delete (or tap toolbar Undo) to restore the deleted paragraph/scrub first, then seamlessly fall through to Gboard 1.4.0's native Unlimited Undo stack.
+5. **Settings Preset Backup & Share (`PB1:...`)** (`PixelBoard Settings → Preset Backup & Share`):
+   - Export/import a compact `PB1:...` share code covering languages, themes, keyboard height, Expressive Look, Rambler voice, and all PixelBoard settings.
+6. **Zero-JNI `onPreDraw` Header Lookup Cache**:
+   - Caches resolved view resource IDs in `GboardHeaderLookupCache` to avoid repeated per-frame JNI `getResourceEntryName` lookups in `GboardExpressiveLookRuntime`.
+
+### Non-Commercial Notice & Disclaimer
+- **Strictly Non-Commercial (非盈利声明)**: This fork and its releases are provided **completely free of charge** for personal study, research, and technical exchange only. No monetization, donations, or commercial distribution is involved.
+- **License & Attribution**: All patch source code follows **GNU GPLv3**, credited to upstream [Akshayykadam/PixelBoard](https://github.com/Akshayykadam/PixelBoard).
+- **Trademarks**: Gboard and Google are trademarks of Google LLC. This project is not affiliated with, endorsed by, or sponsored by Google LLC. If any rights holder objects to prebuilt APK distribution, please open an issue and the binary asset will be removed promptly.
+
+---
+
+### Upstream PixelBoard README
 
 <div align="center">
 
